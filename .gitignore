@@ -1,0 +1,10 @@
+# Temporary & OS files
+temp/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Microsoft Office temporary lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx
