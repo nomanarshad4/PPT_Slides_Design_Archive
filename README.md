@@ -24,4 +24,4 @@ Vermilion Red `#C82800` · Warm Cream `#F6EFE0` · Electric Cyan `#1CE6F5` · [O
 
 | # | Presentation / Topic | Palette | Files | Folder |
 | :---: | :--- | :--- | :--- | :--- |
-| 01 | **Externalities** — Prices Do Not Capture All Costs | `#C82800` · `#F6EFE0` · `#1CE6F5` | `.pptx` · `.pdf` | [externalities_vermilion+cream+cyan](./externalities_vermilion+cream+cyan/README.md) |
+| 01 | **Externalities** (Prices Do Not Capture All Costs) | `#C82800` · `#F6EFE0` · `#1CE6F5` | `.pptx` · `.pdf` | [externalities_vermilion+cream+cyan](./externalities_vermilion+cream+cyan/README.md) |
