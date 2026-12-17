@@ -1,4 +1,4 @@
-# Externalities — Prices Do Not Capture All Costs
+# Externalities (Prices Do Not Capture All Costs)
 
 A 6-slide widescreen PowerPoint presentation based on Thomas Helbling's IMF *Finance & Development* article, featuring simplified economics graphs and real-life case studies from Pakistan and overseas.
 
