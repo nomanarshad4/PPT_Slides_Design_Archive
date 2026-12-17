@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPT Slides Design Archive — Visual Systems &amp; Editorial Decks</title>
+  <meta
+    name="description"
+    content="A curated collection of suitable theme design recreations, visual experiments, bold color systems, and UI explorations."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="PPT Slides Design Archive home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">PPT SLIDES ARCHIVE</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#archive" class="nav-link">Decks</a>
+        <a href="#palettes" class="nav-link">Color Systems</a>
+        <a
+          href="https://github.com/nomanarshad4/PPT_Slides_Design_Archive"
+          class="nav-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Repo
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">CURATED PRESENTATION ARCHIVE</p>
+          <h1 class="hero-title">
+            Editorial Slide Design &amp; <span class="accent-text">Bold Color Systems</span>
+          </h1>
+          <p class="hero-description">
+            A curated collection of suitable theme design recreations, visual experiments,
+            bold color systems, and UI explorations. Built to study, experiment,
+            implementation into work, and to push creative boundaries.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#archive" class="btn btn-primary">Explore Decks</a>
+            <button type="button" class="btn btn-ghost" id="openOverviewBtn">
+              View Contact Sheet
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Archive statistics">
+          <div class="metric-card">
+            <span class="metric-label">Archived Decks</span>
+            <strong class="metric-value" id="statDecks">01</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Total Slides</span>
+            <strong class="metric-value" id="statSlides">06</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Canvas Format</span>
+            <strong class="metric-value">16:9 HD</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Color Tokens</span>
+            <strong class="metric-value" id="statColors">05</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Filter archive">
+      <div class="container controls-inner">
+        <div class="search-wrap">
+          <label for="deckSearch" class="sr-only">Search presentations</label>
+          <input
+            type="search"
+            id="deckSearch"
+            class="search-input"
+            placeholder="Search decks, slides, or hex colors..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-chips" id="filterChips" role="group" aria-label="Filter by category">
+          <button type="button" class="chip is-active" data-filter="all">All Decks</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="archive-section" aria-label="Presentation showcase">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">SHOWCASE INDEX</p>
+            <h2 class="section-title">Featured Presentations</h2>
+          </div>
+          <p class="section-hint">Click any slide to inspect fullscreen · Click any swatch to copy hex</p>
+        </div>
+
+        <div id="deckList" class="deck-list"></div>
+        <p id="emptyState" class="empty-state" hidden>
+          No presentation decks matched your search. Try clearing the filter.
+        </p>
+      </div>
+    </section>
+
+    <section id="palettes" class="palette-section" aria-label="Color systems reference">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">TOKEN LIBRARY</p>
+            <h2 class="section-title">Color Systems Breakdown</h2>
+          </div>
+          <p class="section-hint">Curated hex tokens extracted directly from each presentation</p>
+        </div>
+
+        <div id="paletteBoard" class="palette-board"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <strong>PPT Slides Design Archive</strong> · Curated by
+        <a
+          href="https://github.com/nomanarshad4"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @nomanarshad4
+        </a>
+      </p>
+      <p class="footer-note">Static HTML, CSS &amp; JavaScript showcase powered by GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Slide Lightbox -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightboxCounter">01 / 06</span>
+          <h3 class="lightbox-title" id="lightboxTitle">Slide Preview</h3>
+        </div>
+        <button
+          type="button"
+          class="icon-btn"
+          id="closeLightboxBtn"
+          aria-label="Close slide preview"
+        >
+          &#10005;
+        </button>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          type="button"
+          class="stage-nav stage-prev"
+          id="lightboxPrevBtn"
+          aria-label="Previous slide"
+        >
+          &#8592;
+        </button>
+        <img id="lightboxImage" class="lightbox-image" src="" alt="" />
+        <button
+          type="button"
+          class="stage-nav stage-next"
+          id="lightboxNextBtn"
+          aria-label="Next slide"
+        >
+          &#8594;
+        </button>
+      </div>
+
+      <div class="lightbox-footer">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <span class="lightbox-badge" id="lightboxAccent"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Confirmation Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>

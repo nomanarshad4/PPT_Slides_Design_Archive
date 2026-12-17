@@ -1,0 +1,547 @@
+"use strict";
+
+const ARCHIVE_DECKS = [
+  {
+    id: "externalities-vermilion-cream-cyan",
+    index: "01",
+    title: "Externalities — Prices Do Not Capture All Costs",
+    category: "Editorial",
+    subtitle:
+      "A 6-slide widescreen PowerPoint presentation based on Thomas Helbling's IMF Finance & Development article, pairing simplified economics graphs with Pakistan and global policy case studies.",
+    tags: ["Economics", "Editorial Grid", "16:9 Widescreen", "Data Visuals"],
+    pptxPath: "./externalities_vermilion+cream+cyan/Externalities_Presentation.pptx",
+    pdfPath: "./externalities_vermilion+cream+cyan/helbling-externalities.pdf",
+    readmePath: "./externalities_vermilion+cream+cyan/README.md",
+    contactSheet: "./externalities_vermilion+cream+cyan/screenshots/full-deck.webp",
+    palette: [
+      {
+        name: "Vermilion Red",
+        hex: "#C82800",
+        role: "Hero canvas & chart highlights",
+      },
+      {
+        name: "Warm Cream",
+        hex: "#F6EFE0",
+        role: "Content surfaces & editorial cards",
+      },
+      {
+        name: "Deep Crimson",
+        hex: "#9B1D00",
+        role: "Policy ledger canvas",
+      },
+      {
+        name: "Deep Espresso",
+        hex: "#180B06",
+        role: "Dark showcase & closing canvas",
+      },
+      {
+        name: "Electric Cyan",
+        hex: "#1CE6F5",
+        role: "Display accent, pills & primary callouts",
+      },
+    ],
+    slides: [
+      {
+        number: "01",
+        title: "Home — Externalities",
+        canvas: "#C82800",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-01-home.webp",
+        summary:
+          "Two-tone display title (EXTERNALITIES), custom balance-scale and globe illustration, topic markers, and presenter attribution.",
+      },
+      {
+        number: "02",
+        title: "What Are Externalities",
+        canvas: "#F6EFE0",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-02.webp",
+        summary:
+          "Negative vs. positive externalities comparison paired with a simplified Factory Cost vs. True Cost supply-demand graph.",
+      },
+      {
+        number: "03",
+        title: "Taxes vs Private Deals",
+        canvas: "#9B1D00",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-03.webp",
+        summary:
+          "Pigou (1920), Coase (1960), the London congestion fee (-46%), and the three conditions for private bargaining.",
+      },
+      {
+        number: "04",
+        title: "Public Goods & Lahore Smog",
+        canvas: "#180B06",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-04.webp",
+        summary:
+          "Shared goods, unowned nature, moral hazard, and Pakistan's Lahore Winter Smog case study (6.5% of GDP, 7.5 years).",
+      },
+      {
+        number: "05",
+        title: "Climate Change & Pakistan",
+        canvas: "#F6EFE0",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-05.webp",
+        summary:
+          "Paris 2015 framework, Pakistan 2022 Floods (<1% global emissions vs. $30B+ damage), and international carbon tax chart.",
+      },
+      {
+        number: "06",
+        title: "Sources & Closing",
+        canvas: "#180B06",
+        image: "./externalities_vermilion+cream+cyan/screenshots/slide-06.webp",
+        summary:
+          "Reference directory citing IMF, World Bank, AQLI, TfL, and Sweden alongside the closing panel.",
+      },
+    ],
+  },
+];
+
+const state = {
+  searchQuery: "",
+  activeCategory: "all",
+  activeSlideByDeck: Object.fromEntries(ARCHIVE_DECKS.map((deck) => [deck.id, 0])),
+  lightbox: {
+    open: false,
+    mode: "slides",
+    deckId: null,
+    slideIndex: 0,
+  },
+  toastTimer: null,
+};
+
+const elements = {
+  deckList: document.getElementById("deckList"),
+  emptyState: document.getElementById("emptyState"),
+  paletteBoard: document.getElementById("paletteBoard"),
+  filterChips: document.getElementById("filterChips"),
+  deckSearch: document.getElementById("deckSearch"),
+  openOverviewBtn: document.getElementById("openOverviewBtn"),
+  statDecks: document.getElementById("statDecks"),
+  statSlides: document.getElementById("statSlides"),
+  statColors: document.getElementById("statColors"),
+  lightbox: document.getElementById("lightbox"),
+  lightboxImage: document.getElementById("lightboxImage"),
+  lightboxTitle: document.getElementById("lightboxTitle"),
+  lightboxCounter: document.getElementById("lightboxCounter"),
+  lightboxCaption: document.getElementById("lightboxCaption"),
+  lightboxAccent: document.getElementById("lightboxAccent"),
+  lightboxPrevBtn: document.getElementById("lightboxPrevBtn"),
+  lightboxNextBtn: document.getElementById("lightboxNextBtn"),
+  closeLightboxBtn: document.getElementById("closeLightboxBtn"),
+  toast: document.getElementById("toast"),
+};
+
+function padTwo(value) {
+  return String(value).padStart(2, "0");
+}
+
+function showToast(message) {
+  if (state.toastTimer) {
+    clearTimeout(state.toastTimer);
+  }
+  elements.toast.textContent = message;
+  elements.toast.hidden = false;
+  state.toastTimer = setTimeout(() => {
+    elements.toast.hidden = true;
+  }, 2200);
+}
+
+async function copyHex(hex, label) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(hex);
+    } else {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = hex;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+    }
+    showToast(`Copied ${hex} (${label})`);
+  } catch {
+    showToast(`${label}: ${hex}`);
+  }
+}
+
+function renderStats() {
+  const totalDecks = ARCHIVE_DECKS.length;
+  const totalSlides = ARCHIVE_DECKS.reduce((sum, deck) => sum + deck.slides.length, 0);
+  const totalColors = ARCHIVE_DECKS.reduce((sum, deck) => sum + deck.palette.length, 0);
+
+  elements.statDecks.textContent = padTwo(totalDecks);
+  elements.statSlides.textContent = padTwo(totalSlides);
+  elements.statColors.textContent = padTwo(totalColors);
+}
+
+function renderCategoryChips() {
+  const categories = [...new Set(ARCHIVE_DECKS.map((deck) => deck.category))];
+  categories.forEach((category) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.dataset.filter = category;
+    btn.textContent = category;
+    elements.filterChips.appendChild(btn);
+  });
+
+  elements.filterChips.addEventListener("click", (event) => {
+    const button = event.target.closest(".chip");
+    if (!button) return;
+
+    state.activeCategory = button.dataset.filter;
+    elements.filterChips.querySelectorAll(".chip").forEach((chip) => {
+      chip.classList.toggle("is-active", chip === button);
+    });
+    renderDecks();
+  });
+}
+
+function matchesFilter(deck) {
+  const categoryMatch =
+    state.activeCategory === "all" || deck.category === state.activeCategory;
+  if (!categoryMatch) return false;
+
+  const query = state.searchQuery.trim().toLowerCase();
+  if (!query) return true;
+
+  const haystack = [
+    deck.title,
+    deck.subtitle,
+    deck.category,
+    ...deck.tags,
+    ...deck.palette.flatMap((token) => [token.name, token.hex, token.role]),
+    ...deck.slides.flatMap((slide) => [slide.title, slide.summary, slide.canvas]),
+  ]
+    .join(" ")
+    .toLowerCase();
+
+  return haystack.includes(query);
+}
+
+function createDeckCard(deck) {
+  const activeIdx = state.activeSlideByDeck[deck.id] ?? 0;
+  const activeSlide = deck.slides[activeIdx];
+
+  const article = document.createElement("article");
+  article.className = "deck-card";
+  article.dataset.deckId = deck.id;
+
+  article.innerHTML = `
+    <div class="deck-header">
+      <div>
+        <span class="deck-index">DECK ${deck.index} · ${deck.category.toUpperCase()}</span>
+        <h3 class="deck-title">${deck.title}</h3>
+        <p class="deck-subtitle">${deck.subtitle}</p>
+      </div>
+      <div class="deck-downloads">
+        <a class="file-pill" href="${deck.pptxPath}" download>Download .PPTX</a>
+        <a class="file-pill" href="${deck.pdfPath}" target="_blank" rel="noopener noreferrer">Source .PDF</a>
+      </div>
+    </div>
+
+    <div class="deck-body">
+      <div class="slide-stage-wrap">
+        <div class="slide-frame" data-open-lightbox="${deck.id}">
+          <img
+            class="slide-main-img"
+            src="${activeSlide.image}"
+            alt="${deck.title} — ${activeSlide.title}"
+            loading="eager"
+          />
+          <div class="stage-controls">
+            <button
+              type="button"
+              class="stage-btn"
+              data-step="-1"
+              data-deck="${deck.id}"
+              aria-label="Previous slide"
+            >&#8592;</button>
+            <button
+              type="button"
+              class="stage-btn"
+              data-step="1"
+              data-deck="${deck.id}"
+              aria-label="Next slide"
+            >&#8594;</button>
+          </div>
+          <span class="slide-counter-pill">${activeSlide.number} / ${padTwo(deck.slides.length)}</span>
+        </div>
+
+        <div class="thumb-strip" role="tablist" aria-label="Slide thumbnails">
+          ${deck.slides
+            .map(
+              (slide, idx) => `
+              <button
+                type="button"
+                class="thumb-btn ${idx === activeIdx ? "is-active" : ""}"
+                data-deck="${deck.id}"
+                data-slide-idx="${idx}"
+                aria-label="Jump to slide ${slide.number}: ${slide.title}"
+              >
+                <img src="${slide.image}" alt="Slide ${slide.number} thumbnail" loading="lazy" />
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <aside class="deck-sidebar">
+        <div class="active-slide-box">
+          <span class="active-slide-tag">
+            <span class="color-dot" style="background:${activeSlide.canvas}"></span>
+            SLIDE ${activeSlide.number} · CANVAS ${activeSlide.canvas}
+          </span>
+          <h4 class="active-slide-title">${activeSlide.title}</h4>
+          <p class="active-slide-desc">${activeSlide.summary}</p>
+        </div>
+
+        <div>
+          <p class="sidebar-label">Color System (Click to Copy)</p>
+          <div class="swatch-row">
+            ${deck.palette
+              .map(
+                (token) => `
+                <button
+                  type="button"
+                  class="swatch-pill"
+                  data-copy-hex="${token.hex}"
+                  data-copy-label="${token.name}"
+                  title="Copy ${token.name} (${token.hex})"
+                >
+                  <span class="swatch-chip" style="background:${token.hex}"></span>
+                  <span>${token.hex}</span>
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div>
+          <p class="sidebar-label">Attributes</p>
+          <div class="tag-list">
+            ${deck.tags.map((tag) => `<span class="meta-tag">${tag}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="deck-footer-actions">
+          <button
+            type="button"
+            class="btn btn-primary"
+            data-open-lightbox="${deck.id}"
+          >
+            Inspect Fullscreen
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            data-open-sheet="${deck.id}"
+          >
+            Contact Sheet
+          </button>
+        </div>
+      </aside>
+    </div>
+  `;
+
+  return article;
+}
+
+function renderDecks() {
+  const visibleDecks = ARCHIVE_DECKS.filter(matchesFilter);
+  elements.deckList.innerHTML = "";
+
+  visibleDecks.forEach((deck) => {
+    elements.deckList.appendChild(createDeckCard(deck));
+  });
+
+  elements.emptyState.hidden = visibleDecks.length > 0;
+}
+
+function renderPaletteBoard() {
+  elements.paletteBoard.innerHTML = "";
+
+  ARCHIVE_DECKS.forEach((deck) => {
+    deck.palette.forEach((token) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "palette-card";
+      card.dataset.copyHex = token.hex;
+      card.dataset.copyLabel = token.name;
+      card.innerHTML = `
+        <div class="palette-preview" style="background:${token.hex}"></div>
+        <div class="palette-info">
+          <p class="palette-name">${token.name}</p>
+          <span class="palette-hex">${token.hex}</span>
+          <p class="palette-role">${token.role}</p>
+        </div>
+      `;
+      elements.paletteBoard.appendChild(card);
+    });
+  });
+}
+
+function setDeckSlide(deckId, nextIndex) {
+  const deck = ARCHIVE_DECKS.find((item) => item.id === deckId);
+  if (!deck) return;
+
+  const total = deck.slides.length;
+  state.activeSlideByDeck[deckId] = ((nextIndex % total) + total) % total;
+  renderDecks();
+}
+
+function openSlideLightbox(deckId, slideIndex) {
+  const deck = ARCHIVE_DECKS.find((item) => item.id === deckId);
+  if (!deck) return;
+
+  state.lightbox = {
+    open: true,
+    mode: "slides",
+    deckId,
+    slideIndex,
+  };
+  updateLightboxView();
+  elements.lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function openContactSheetLightbox(deckId) {
+  const deck = ARCHIVE_DECKS.find((item) => item.id === deckId) || ARCHIVE_DECKS[0];
+  if (!deck) return;
+
+  state.lightbox = {
+    open: true,
+    mode: "sheet",
+    deckId: deck.id,
+    slideIndex: 0,
+  };
+  updateLightboxView();
+  elements.lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function updateLightboxView() {
+  const deck = ARCHIVE_DECKS.find((item) => item.id === state.lightbox.deckId);
+  if (!deck) return;
+
+  if (state.lightbox.mode === "sheet") {
+    elements.lightboxImage.src = deck.contactSheet;
+    elements.lightboxImage.alt = `${deck.title} full presentation contact sheet`;
+    elements.lightboxCounter.textContent = "FULL DECK";
+    elements.lightboxTitle.textContent = deck.title;
+    elements.lightboxCaption.textContent =
+      "Complete 6-slide desktop overview showing full visual rhythm and palette progression.";
+    elements.lightboxAccent.textContent = `${deck.slides.length} SLIDES`;
+    elements.lightboxPrevBtn.hidden = true;
+    elements.lightboxNextBtn.hidden = true;
+    return;
+  }
+
+  const slide = deck.slides[state.lightbox.slideIndex];
+  elements.lightboxImage.src = slide.image;
+  elements.lightboxImage.alt = `${deck.title} — ${slide.title}`;
+  elements.lightboxCounter.textContent = `${slide.number} / ${padTwo(deck.slides.length)}`;
+  elements.lightboxTitle.textContent = slide.title;
+  elements.lightboxCaption.textContent = slide.summary;
+  elements.lightboxAccent.textContent = `CANVAS ${slide.canvas}`;
+  elements.lightboxPrevBtn.hidden = false;
+  elements.lightboxNextBtn.hidden = false;
+}
+
+function stepLightbox(delta) {
+  if (!state.lightbox.open || state.lightbox.mode !== "slides") return;
+  const deck = ARCHIVE_DECKS.find((item) => item.id === state.lightbox.deckId);
+  if (!deck) return;
+
+  const total = deck.slides.length;
+  state.lightbox.slideIndex = ((state.lightbox.slideIndex + delta) % total + total) % total;
+  state.activeSlideByDeck[deck.id] = state.lightbox.slideIndex;
+  updateLightboxView();
+  renderDecks();
+}
+
+function closeLightbox() {
+  state.lightbox.open = false;
+  elements.lightbox.hidden = true;
+  document.body.style.overflow = "";
+}
+
+function bindEvents() {
+  elements.deckSearch.addEventListener("input", (event) => {
+    state.searchQuery = event.target.value;
+    renderDecks();
+  });
+
+  elements.openOverviewBtn.addEventListener("click", () => {
+    openContactSheetLightbox(ARCHIVE_DECKS[0].id);
+  });
+
+  elements.deckList.addEventListener("click", (event) => {
+    const stepBtn = event.target.closest("[data-step]");
+    if (stepBtn) {
+      event.stopPropagation();
+      const deckId = stepBtn.dataset.deck;
+      const delta = Number(stepBtn.dataset.step);
+      setDeckSlide(deckId, (state.activeSlideByDeck[deckId] ?? 0) + delta);
+      return;
+    }
+
+    const thumbBtn = event.target.closest("[data-slide-idx]");
+    if (thumbBtn) {
+      setDeckSlide(thumbBtn.dataset.deck, Number(thumbBtn.dataset.slideIdx));
+      return;
+    }
+
+    const copyBtn = event.target.closest("[data-copy-hex]");
+    if (copyBtn) {
+      copyHex(copyBtn.dataset.copyHex, copyBtn.dataset.copyLabel);
+      return;
+    }
+
+    const sheetBtn = event.target.closest("[data-open-sheet]");
+    if (sheetBtn) {
+      openContactSheetLightbox(sheetBtn.dataset.openSheet);
+      return;
+    }
+
+    const lightboxTrigger = event.target.closest("[data-open-lightbox]");
+    if (lightboxTrigger) {
+      const deckId = lightboxTrigger.dataset.openLightbox;
+      openSlideLightbox(deckId, state.activeSlideByDeck[deckId] ?? 0);
+    }
+  });
+
+  elements.paletteBoard.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-copy-hex]");
+    if (!card) return;
+    copyHex(card.dataset.copyHex, card.dataset.copyLabel);
+  });
+
+  elements.lightboxPrevBtn.addEventListener("click", () => stepLightbox(-1));
+  elements.lightboxNextBtn.addEventListener("click", () => stepLightbox(1));
+  elements.closeLightboxBtn.addEventListener("click", closeLightbox);
+
+  elements.lightbox.addEventListener("click", (event) => {
+    if (event.target.hasAttribute("data-close-lightbox")) {
+      closeLightbox();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!state.lightbox.open) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") stepLightbox(-1);
+    if (event.key === "ArrowRight") stepLightbox(1);
+  });
+}
+
+function init() {
+  renderStats();
+  renderCategoryChips();
+  renderDecks();
+  renderPaletteBoard();
+  bindEvents();
+}
+
+init();
