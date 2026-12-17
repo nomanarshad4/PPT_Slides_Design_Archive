@@ -4,7 +4,7 @@ A curated archive of standalone PowerPoint presentations, source readings, and s
 
 ## Visual Showcase
 
-### 01. Externalities — Prices Do Not Capture All Costs
+### 01. Externalities (Prices Do Not Capture All Costs)
 Vermilion Red `#C82800` · Warm Cream `#F6EFE0` · Electric Cyan `#1CE6F5` · [Open presentation folder](./externalities_vermilion+cream+cyan/README.md)
 
 | Home Slide (`1920×1080`) |
