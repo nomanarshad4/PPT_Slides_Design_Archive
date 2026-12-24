@@ -91,6 +91,184 @@ const ARCHIVE_DECKS = [
       },
     ],
   },
+  {
+    id: "gender-bias-inclusivity",
+    index: "02",
+    title: "Gender Bias & Inclusivity in Language Use",
+    category: "Editorial",
+    subtitle:
+      "A 17-slide widescreen PowerPoint presentation exploring how everyday word choices shape fairness, identity, and belonging across 5 real-world case studies.",
+    tags: ["5 Case Studies", "17 Slides", "16:9 Widescreen", "Analysis Charts"],
+    pptxPath: "./Gender_Bias_Inclusivity/Gender_Bias.pptx",
+    pdfPath: null,
+    readmePath: "./Gender_Bias_Inclusivity/README.md",
+    contactSheet: "./Gender_Bias_Inclusivity/Screenshots/full-deck.webp",
+    palette: [
+      {
+        name: "Deep Espresso",
+        hex: "#1E0A0E",
+        role: "Dark hero & showcase canvas",
+      },
+      {
+        name: "Dark Plum",
+        hex: "#2D1319",
+        role: "Dark card surface & metric containers",
+      },
+      {
+        name: "Warm Cream",
+        hex: "#F4EBDD",
+        role: "Light content canvas & hero display text",
+      },
+      {
+        name: "Soft Ivory",
+        hex: "#FBF7F0",
+        role: "Light card surface & chart frames",
+      },
+      {
+        name: "Matcha Green",
+        hex: "#74C32B",
+        role: "Active pills, accent bars & highlights",
+      },
+    ],
+    slides: [
+      {
+        number: "01",
+        title: "Home — Gender Bias & Inclusivity",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-01-home.webp",
+        summary:
+          "Display title, editorial notebook and fountain pen hero image, presenter roll numbers, and submission note.",
+      },
+      {
+        number: "02",
+        title: "Case Study 1 — The Doctor Riddle",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-02.webp",
+        summary:
+          "Speaker 1 (Aeneas Arif): How a short riddle reveals hidden gender pictures in our heads.",
+      },
+      {
+        number: "03",
+        title: "Who Do People Picture First",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-03.webp",
+        summary:
+          "Bar chart showing default mental pictures linked to surgeon, engineer, teacher, and nurse.",
+      },
+      {
+        number: "04",
+        title: "Open Up the Mental Picture",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-04.webp",
+        summary:
+          "Three simple habits: drop extra gender tags, use singular they, and mix class examples.",
+      },
+      {
+        number: "05",
+        title: "Case Study 2 — Job Titles That Leave People Out",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-05.webp",
+        summary:
+          "Speaker 2 (Sarim Abubakar): Why old English job titles ending in man make people feel left out.",
+      },
+      {
+        number: "06",
+        title: "Old Words vs Modern Words",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-06.webp",
+        summary:
+          "Inclusion and clarity score bars alongside a 2x2 rule and example comparison grid.",
+      },
+      {
+        number: "07",
+        title: "Name the Job Not the Gender",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-07.webp",
+        summary:
+          "Easy everyday word swaps for occupations, group words, and greetings.",
+      },
+      {
+        number: "08",
+        title: "Case Study 3 — When AI Translates Gender Bias",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-08.webp",
+        summary:
+          "Speaker 3 (Awais Ali): How computer translators guess gender from old biased training text.",
+      },
+      {
+        number: "09",
+        title: "How Often AI Guessed by Gender",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-09.webp",
+        summary:
+          "Bar chart comparing old unedited AI models against audited balanced models.",
+      },
+      {
+        number: "10",
+        title: "Check AI Drafts Before Sharing",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-10.webp",
+        summary:
+          "Practical habits: check AI outputs, train on fair examples, and question online ads.",
+      },
+      {
+        number: "11",
+        title: "Case Study 4 — One-Sided Forms and Notices",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-11.webp",
+        summary:
+          "Speaker 4 (Raza Mahmood): How school handbooks and binary title boxes can feel unfair.",
+      },
+      {
+        number: "12",
+        title: "Common Myths vs Real Facts",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-12.webp",
+        summary:
+          "Neutral-form performance bars paired with three myth-busting fact cards.",
+      },
+      {
+        number: "13",
+        title: "Simple Fixes for Forms",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-13.webp",
+        summary:
+          "Before and after handbook updates using plural nouns, open titles, and clear notices.",
+      },
+      {
+        number: "14",
+        title: "Case Study 5 — The Salesperson Job Ad",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-14.webp",
+        summary:
+          "Speaker 5 (Daniyal Arif): How aggressive male-coded job ads push qualified people away.",
+      },
+      {
+        number: "15",
+        title: "How Wording Changes Who Applies",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-15.webp",
+        summary:
+          "Bar chart showing applicant interest for male-coded ads vs neutral-coded ads.",
+      },
+      {
+        number: "16",
+        title: "Rewrite Ads and Speak Fairly",
+        canvas: "#1E0A0E",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-16.webp",
+        summary:
+          "Before and after job ad rewrite plus three daily speaking habits.",
+      },
+      {
+        number: "17",
+        title: "Thank You & Resources",
+        canvas: "#F4EBDD",
+        image: "./Gender_Bias_Inclusivity/Screenshots/slide-17.webp",
+        summary:
+          "Closing panel with Thank You, Any Questions, 5 Case Studies summary, and Academic Resources.",
+      },
+    ],
+  },
 ];
 
 const state = {
@@ -164,6 +342,7 @@ async function copyHex(hex, label) {
 }
 
 function renderStats() {
+  if (!elements.statDecks || !elements.statSlides || !elements.statColors) return;
   const totalDecks = ARCHIVE_DECKS.length;
   const totalSlides = ARCHIVE_DECKS.reduce((sum, deck) => sum + deck.slides.length, 0);
   const totalColors = ARCHIVE_DECKS.reduce((sum, deck) => sum + deck.palette.length, 0);
@@ -174,6 +353,7 @@ function renderStats() {
 }
 
 function renderCategoryChips() {
+  if (!elements.filterChips) return;
   const categories = [...new Set(ARCHIVE_DECKS.map((deck) => deck.category))];
   categories.forEach((category) => {
     const btn = document.createElement("button");
@@ -235,7 +415,7 @@ function createDeckCard(deck) {
       </div>
       <div class="deck-downloads">
         <a class="file-pill" href="${deck.pptxPath}" download>Download .PPTX</a>
-        <a class="file-pill" href="${deck.pdfPath}" target="_blank" rel="noopener noreferrer">Source .PDF</a>
+        ${deck.pdfPath ? `<a class="file-pill" href="${deck.pdfPath}" target="_blank" rel="noopener noreferrer">Source .PDF</a>` : ""}
       </div>
     </div>
 
@@ -431,7 +611,7 @@ function updateLightboxView() {
     elements.lightboxCounter.textContent = "FULL DECK";
     elements.lightboxTitle.textContent = deck.title;
     elements.lightboxCaption.textContent =
-      "Complete 6-slide desktop overview showing full visual rhythm and palette progression.";
+      `Complete ${deck.slides.length}-slide desktop overview showing full visual rhythm and palette progression.`;
     elements.lightboxAccent.textContent = `${deck.slides.length} SLIDES`;
     elements.lightboxPrevBtn.hidden = true;
     elements.lightboxNextBtn.hidden = true;
@@ -468,14 +648,18 @@ function closeLightbox() {
 }
 
 function bindEvents() {
-  elements.deckSearch.addEventListener("input", (event) => {
-    state.searchQuery = event.target.value;
-    renderDecks();
-  });
+  if (elements.deckSearch) {
+    elements.deckSearch.addEventListener("input", (event) => {
+      state.searchQuery = event.target.value;
+      renderDecks();
+    });
+  }
 
-  elements.openOverviewBtn.addEventListener("click", () => {
-    openContactSheetLightbox(ARCHIVE_DECKS[0].id);
-  });
+  if (elements.openOverviewBtn) {
+    elements.openOverviewBtn.addEventListener("click", () => {
+      openContactSheetLightbox(ARCHIVE_DECKS[0].id);
+    });
+  }
 
   elements.deckList.addEventListener("click", (event) => {
     const stepBtn = event.target.closest("[data-step]");
