@@ -7,7 +7,7 @@ const ARCHIVE_DECKS = [
     title: "Externalities — Prices Do Not Capture All Costs",
     category: "Editorial",
     subtitle:
-      "A 6-slide widescreen PowerPoint presentation based on Thomas Helbling's IMF Finance & Development article, pairing simplified economics graphs with Pakistan and global policy case studies.",
+      "A 6-slide widescreen deck based on Thomas Helbling's IMF article, pairing simple economics graphs with Pakistan and global policy case studies.",
     tags: ["Economics", "Editorial Grid", "16:9 Widescreen", "Data Visuals"],
     pptxPath: "./externalities_vermilion+cream+cyan/Externalities_Presentation.pptx",
     pdfPath: "./externalities_vermilion+cream+cyan/helbling-externalities.pdf",
@@ -97,7 +97,7 @@ const ARCHIVE_DECKS = [
     title: "Gender Bias & Inclusivity in Language Use",
     category: "Editorial",
     subtitle:
-      "A 17-slide widescreen PowerPoint presentation exploring how everyday word choices shape fairness, identity, and belonging across 5 real-world case studies.",
+      "A 17-slide widescreen deck on how everyday words shape fairness, identity, and belonging across 5 real-world case studies.",
     tags: ["5 Case Studies", "17 Slides", "16:9 Widescreen", "Analysis Charts"],
     pptxPath: "./Gender_Bias_Inclusivity/Gender_Bias.pptx",
     pdfPath: null,
