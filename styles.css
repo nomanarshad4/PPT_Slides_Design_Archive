@@ -362,7 +362,7 @@ input {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0 0.55rem;
+  padding: 0.35rem 0 0.85rem;
 }
 
 .overlap-back {
@@ -378,7 +378,7 @@ input {
 .overlap-front {
   position: absolute;
   left: 52%;
-  top: 56%;
+  top: 72%;
   transform: translate(-50%, -45%) rotate(-4deg);
   font-family: "Great Vibes", cursive;
   font-weight: 400;
@@ -557,13 +557,48 @@ input {
   font-size: 0.74rem;
 }
 
+.thumb-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thumb-nav-btn {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.thumb-nav-btn:hover {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+}
+
 .thumb-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
   gap: 0.55rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  padding-bottom: 0.25rem;
 }
 
 .thumb-btn {
+  flex: 0 0 calc((100% - 5 * 0.55rem) / 6);
+  min-width: 92px;
   padding: 0;
   border: 2px solid transparent;
   border-radius: var(--radius-sm);
@@ -946,8 +981,9 @@ input {
     grid-template-columns: 1fr;
   }
 
-  .thumb-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .thumb-btn {
+    flex: 0 0 calc((100% - 2 * 0.55rem) / 3);
+    min-width: 84px;
   }
 }
 

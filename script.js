@@ -447,22 +447,38 @@ function createDeckCard(deck) {
           <span class="slide-counter-pill">${activeSlide.number} / ${padTwo(deck.slides.length)}</span>
         </div>
 
-        <div class="thumb-strip" role="tablist" aria-label="Slide thumbnails">
-          ${deck.slides
-            .map(
-              (slide, idx) => `
-              <button
-                type="button"
-                class="thumb-btn ${idx === activeIdx ? "is-active" : ""}"
-                data-deck="${deck.id}"
-                data-slide-idx="${idx}"
-                aria-label="Jump to slide ${slide.number}: ${slide.title}"
-              >
-                <img src="${slide.image}" alt="Slide ${slide.number} thumbnail" loading="lazy" />
-              </button>
-            `
-            )
-            .join("")}
+        <div class="thumb-rail">
+          <button
+            type="button"
+            class="thumb-nav-btn"
+            data-step="-1"
+            data-deck="${deck.id}"
+            aria-label="Previous slide"
+          >&#8592;</button>
+          <div class="thumb-strip" role="tablist" aria-label="Slide thumbnails">
+            ${deck.slides
+              .map(
+                (slide, idx) => `
+                <button
+                  type="button"
+                  class="thumb-btn ${idx === activeIdx ? "is-active" : ""}"
+                  data-deck="${deck.id}"
+                  data-slide-idx="${idx}"
+                  aria-label="Jump to slide ${slide.number}: ${slide.title}"
+                >
+                  <img src="${slide.image}" alt="Slide ${slide.number} thumbnail" loading="lazy" />
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+          <button
+            type="button"
+            class="thumb-nav-btn"
+            data-step="1"
+            data-deck="${deck.id}"
+            aria-label="Next slide"
+          >&#8594;</button>
         </div>
       </div>
 
@@ -473,7 +489,6 @@ function createDeckCard(deck) {
             SLIDE ${activeSlide.number} · CANVAS ${activeSlide.canvas}
           </span>
           <h4 class="active-slide-title">${activeSlide.title}</h4>
-          <p class="active-slide-desc">${activeSlide.summary}</p>
         </div>
 
         <div>
@@ -529,11 +544,22 @@ function createDeckCard(deck) {
 }
 
 function renderDecks() {
+  const prevScrollByDeck = {};
+  elements.deckList.querySelectorAll(".deck-card").forEach((card) => {
+    const strip = card.querySelector(".thumb-strip");
+    if (strip) prevScrollByDeck[card.dataset.deckId] = strip.scrollLeft;
+  });
+
   const visibleDecks = ARCHIVE_DECKS.filter(matchesFilter);
   elements.deckList.innerHTML = "";
 
   visibleDecks.forEach((deck) => {
-    elements.deckList.appendChild(createDeckCard(deck));
+    const card = createDeckCard(deck);
+    elements.deckList.appendChild(card);
+    const strip = card.querySelector(".thumb-strip");
+    if (strip && prevScrollByDeck[deck.id] != null) {
+      strip.scrollLeft = prevScrollByDeck[deck.id];
+    }
   });
 
   elements.emptyState.hidden = visibleDecks.length > 0;
@@ -569,6 +595,15 @@ function setDeckSlide(deckId, nextIndex) {
   const total = deck.slides.length;
   state.activeSlideByDeck[deckId] = ((nextIndex % total) + total) % total;
   renderDecks();
+
+  const card = elements.deckList.querySelector(`[data-deck-id="${deckId}"]`);
+  const strip = card?.querySelector(".thumb-strip");
+  const activeThumb = strip?.querySelector(".thumb-btn.is-active");
+  if (strip && activeThumb) {
+    const targetLeft =
+      activeThumb.offsetLeft - strip.clientWidth / 2 + activeThumb.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+  }
 }
 
 function openSlideLightbox(deckId, slideIndex) {
@@ -623,7 +658,7 @@ function updateLightboxView() {
   elements.lightboxImage.alt = `${deck.title} — ${slide.title}`;
   elements.lightboxCounter.textContent = `${slide.number} / ${padTwo(deck.slides.length)}`;
   elements.lightboxTitle.textContent = slide.title;
-  elements.lightboxCaption.textContent = slide.summary;
+  elements.lightboxCaption.textContent = "";
   elements.lightboxAccent.textContent = `CANVAS ${slide.canvas}`;
   elements.lightboxPrevBtn.hidden = false;
   elements.lightboxNextBtn.hidden = false;
