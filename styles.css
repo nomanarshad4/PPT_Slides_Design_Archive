@@ -364,6 +364,17 @@ input {
   color: var(--text-muted);
 }
 
+.section-hint-bubble {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(28, 230, 245, 0.14);
+  border: 1px solid rgba(28, 230, 245, 0.55);
+  color: var(--accent-cream);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 0 18px rgba(28, 230, 245, 0.15);
+}
+
 /* Deck Showcase Card */
 .deck-list {
   display: grid;
