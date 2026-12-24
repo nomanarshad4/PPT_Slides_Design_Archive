@@ -4,6 +4,7 @@ const ARCHIVE_DECKS = [
   {
     id: "externalities-vermilion-cream-cyan",
     index: "01",
+    shortTitle: "Externalities",
     title: "Externalities — Prices Do Not Capture All Costs",
     category: "Editorial",
     subtitle:
@@ -94,6 +95,7 @@ const ARCHIVE_DECKS = [
   {
     id: "gender-bias-inclusivity",
     index: "02",
+    shortTitle: "Gender Bias & Inclusivity",
     title: "Gender Bias & Inclusivity in Language Use",
     category: "Editorial",
     subtitle:
@@ -409,8 +411,7 @@ function createDeckCard(deck) {
   article.innerHTML = `
     <div class="deck-header">
       <div>
-        <span class="deck-index">DECK ${deck.index} · ${deck.category.toUpperCase()}</span>
-        <h3 class="deck-title">${deck.title}</h3>
+        <span class="deck-index">DECK ${deck.index} · ${(deck.shortTitle || deck.title).toUpperCase()}</span>
         <p class="deck-subtitle">${deck.subtitle}</p>
       </div>
       <div class="deck-downloads">
