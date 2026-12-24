@@ -95,7 +95,7 @@ const ARCHIVE_DECKS = [
   {
     id: "gender-bias-inclusivity",
     index: "02",
-    shortTitle: "Gender Bias & Inclusivity",
+    shortTitle: "Gender Bias & Inclusivity in Language Use",
     title: "Gender Bias & Inclusivity in Language Use",
     category: "Editorial",
     subtitle:
