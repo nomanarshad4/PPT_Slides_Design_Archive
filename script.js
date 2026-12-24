@@ -570,6 +570,18 @@ function renderPaletteBoard() {
   elements.paletteBoard.innerHTML = "";
 
   ARCHIVE_DECKS.forEach((deck) => {
+    const group = document.createElement("div");
+    group.className = "palette-group";
+
+    const label = document.createElement("p");
+    label.className = "palette-group-label";
+    const shortTitle = deck.title.split(" — ")[0].toUpperCase();
+    label.textContent = `${deck.index} ${shortTitle}`;
+    group.appendChild(label);
+
+    const row = document.createElement("div");
+    row.className = "palette-row";
+
     deck.palette.forEach((token) => {
       const card = document.createElement("button");
       card.type = "button";
@@ -584,8 +596,11 @@ function renderPaletteBoard() {
           <p class="palette-role">${token.role}</p>
         </div>
       `;
-      elements.paletteBoard.appendChild(card);
+      row.appendChild(card);
     });
+
+    group.appendChild(row);
+    elements.paletteBoard.appendChild(group);
   });
 }
 

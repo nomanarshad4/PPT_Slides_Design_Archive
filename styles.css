@@ -741,6 +741,21 @@ input {
 
 /* Color Systems Board */
 .palette-board {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.palette-group-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-cyan);
+}
+
+.palette-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
