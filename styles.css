@@ -377,7 +377,7 @@ input {
 
 .overlap-front {
   position: absolute;
-  left: 52%;
+  left: 44%;
   top: 72%;
   transform: translate(-50%, -45%) rotate(-4deg);
   font-family: "Great Vibes", cursive;
